@@ -20,13 +20,12 @@ public class TestBase {
 		prop = new Properties();
 		prop.load(fis);
 
-		String browser = prop.getProperty("browser").trim();
+		String browser_properties = prop.getProperty("browser");
 		String url = prop.getProperty("URL").trim();
 		
-//		String browser_maven = System.getProperty("browser").trim();
+		String browser_maven = System.getProperty("browser");
 		
-		//String browser = browser_properties!=null? browser_maven : browser_properties;
-//		String browser = browser_properties;
+		String browser = browser_maven!=null? browser_maven : browser_properties;
 		
 		if (driver == null) {
 			if (browser.equalsIgnoreCase("firefox")) {

@@ -26,13 +26,6 @@ public class GenericUtils {
         actions = new Actions(driver);
 	}
 	
-    private static final ObjectMapper objectMapper = new ObjectMapper();
-    
-    public <T> T readJsonData(String filePath, Class<T> clazz) throws StreamReadException, DatabindException, IOException {
-   
-            File file = new File(".\\src\\test\\resources\\testdata\\"+filePath);
-            return objectMapper.readValue(file, clazz);
-    }
 	
 	public void waitForElementToBeVisible(WebElement element) {
         wait.until(ExpectedConditions.visibilityOf(element));

@@ -11,6 +11,8 @@ public class TestContextSetup {
 	public WebDriver driver;
 	public PageObjectManager pageObjectManager;
 	public GenericUtils genericUtils;
+	public ExcelUtils excelUtils;
+
 
 	public TestContextSetup() throws IOException {
 		
@@ -18,5 +20,7 @@ public class TestContextSetup {
 		driver = testBase.WebDriverManager();
 		pageObjectManager = new PageObjectManager(driver);
 		genericUtils = new GenericUtils(driver);
+	    excelUtils = new ExcelUtils("src/test/resources/TestData/Testing.xlsx");
+
 	} 
 }

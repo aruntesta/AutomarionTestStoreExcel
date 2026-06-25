@@ -15,27 +15,26 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.cucumber.messages.ndjson.internal.com.fasterxml.jackson.core.exc.StreamReadException;
 import io.cucumber.messages.ndjson.internal.com.fasterxml.jackson.databind.DatabindException;
-import models.LoginData;
 import pageObjects.LoginPage;
 import utils.TestContextSetup;
 
 public class LoginStepDef {
 	public TestContextSetup testContextSetup;
 	public LoginPage loginPage;
-	public LoginData loginData;
 	
 
 	public LoginStepDef(TestContextSetup testContextSetup) throws StreamReadException, DatabindException, IOException {
 		this.testContextSetup = testContextSetup;
 		loginPage = testContextSetup.pageObjectManager.getLoginPage();
-		loginData = testContextSetup.genericUtils.readJsonData("LoginData.json", LoginData.class);
 	}
 
 
 	@When("User enters valid username and password and logged in")
 	public void user_enters_valid_username_and_password_and_logged_in() {
-		loginPage.enterUsername(loginData.getUsername());
-		loginPage.enterPassword(loginData.getPassword());
+		loginPage.enterUsername(testContextSetup.excelUtils.getCellData("UserCredentials", 1, 0));
+		System.out.println(testContextSetup.excelUtils.getCellData("UserCredentials", 1, 0));
+		loginPage.enterPassword(testContextSetup.excelUtils.getCellData("UserCredentials", 1, 1));
+		System.out.println(testContextSetup.excelUtils.getCellData("UserCredentials", 1, 1));
 		loginPage.clickLoginBtn();
 	}
 	
