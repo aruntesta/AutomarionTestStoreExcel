@@ -14,7 +14,7 @@ public class HeaderSection {
 	public WebDriver driver;
 	public GenericUtils genericUtils;
 
-	public HeaderSection(WebDriver driver) {
+	public HeaderSection(WebDriver driver, GenericUtils genericUtils) {
 		this.driver = driver;
 		this.genericUtils = new GenericUtils(driver);
 

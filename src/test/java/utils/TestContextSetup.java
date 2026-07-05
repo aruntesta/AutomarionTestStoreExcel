@@ -18,8 +18,8 @@ public class TestContextSetup {
 		
 		testBase = new TestBase();
 		driver = testBase.WebDriverManager();
-		pageObjectManager = new PageObjectManager(driver);
 		genericUtils = new GenericUtils(driver);
+		pageObjectManager = new PageObjectManager(driver, genericUtils);
 	    excelUtils = new ExcelUtils("src/test/resources/TestData/Testing.xlsx");
 
 	} 
